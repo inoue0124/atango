@@ -5,7 +5,7 @@
 //  Created by 井上 雄介 on 2025/12/11.
 //
 
-struct Word: Codable, Identifiable {
+struct Word: Codable, Identifiable, Equatable {
     let id: String
     let text: String
     let language: Language
@@ -13,7 +13,7 @@ struct Word: Codable, Identifiable {
     let pronunciation: String?
 }
 
-enum Language: String, Codable {
+enum Language: String, Codable, Equatable {
     case english = "en"
     case chinese = "zh"
     case spanish = "es"
@@ -25,12 +25,12 @@ enum Language: String, Codable {
     case russian = "ru"
 }
 
-struct Meaning: Codable {
+struct Meaning: Codable, Equatable {
     let text: String
     let partOfSpeech: PartOfSpeech
     let examples: [Example]
     
-    enum PartOfSpeech: String, Codable {
+    enum PartOfSpeech: String, Codable, Equatable {
         case noun
         case verb
         case adjective
@@ -45,7 +45,7 @@ struct Meaning: Codable {
     }
 }
 
-struct Example: Codable {
+struct Example: Codable, Equatable {
     let text: String
     let translation: String
 }

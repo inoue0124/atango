@@ -6,12 +6,18 @@
 //
 
 import SwiftUI
+import ComposableArchitecture
 
 @main
 struct atangoApp: App {
+    static let store = Store(initialState: WordList.State()) {
+        WordList()
+            ._printChanges()
+    }
+
     var body: some Scene {
         WindowGroup {
-            WordListView(vm: WordListViewModel())
+            WordListView(store: Self.store)
         }
     }
 }

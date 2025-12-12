@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F925E66C2EEAFC40003D4C78 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = F925E66B2EEAFC40003D4C78 /* ComposableArchitecture */; };
+		F925E66F2EEAFD01003D4C78 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F925E66E2EEAFD01003D4C78 /* FirebaseAuth */; };
+		F925E6712EEAFD01003D4C78 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = F925E6702EEAFD01003D4C78 /* FirebaseCrashlytics */; };
+		F925E6732EEAFD01003D4C78 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = F925E6722EEAFD01003D4C78 /* FirebaseFirestore */; };
+		F925E6752EEAFD01003D4C78 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = F925E6742EEAFD01003D4C78 /* FirebaseMessaging */; };
+		F925E6772EEAFD01003D4C78 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = F925E6762EEAFD01003D4C78 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		F925E6252EEAEC0A003D4C78 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +61,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F925E6712EEAFD01003D4C78 /* FirebaseCrashlytics in Frameworks */,
+				F925E6732EEAFD01003D4C78 /* FirebaseFirestore in Frameworks */,
+				F925E6752EEAFD01003D4C78 /* FirebaseMessaging in Frameworks */,
+				F925E66C2EEAFC40003D4C78 /* ComposableArchitecture in Frameworks */,
+				F925E66F2EEAFD01003D4C78 /* FirebaseAuth in Frameworks */,
+				F925E6772EEAFD01003D4C78 /* FirebaseStorage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +127,12 @@
 			);
 			name = atango;
 			packageProductDependencies = (
+				F925E66B2EEAFC40003D4C78 /* ComposableArchitecture */,
+				F925E66E2EEAFD01003D4C78 /* FirebaseAuth */,
+				F925E6702EEAFD01003D4C78 /* FirebaseCrashlytics */,
+				F925E6722EEAFD01003D4C78 /* FirebaseFirestore */,
+				F925E6742EEAFD01003D4C78 /* FirebaseMessaging */,
+				F925E6762EEAFD01003D4C78 /* FirebaseStorage */,
 			);
 			productName = atango;
 			productReference = F925E6152EEAEC08003D4C78 /* atango.app */;
@@ -195,6 +216,10 @@
 			);
 			mainGroup = F925E60C2EEAEC08003D4C78;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F925E66A2EEAFC40003D4C78 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
+				F925E66D2EEAFD01003D4C78 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F925E6162EEAEC08003D4C78 /* Products */;
 			projectDirPath = "";
@@ -578,6 +603,58 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F925E66A2EEAFC40003D4C78 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture";
+			requirement = {
+				kind = exactVersion;
+				version = 1.23.1;
+			};
+		};
+		F925E66D2EEAFD01003D4C78 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 12.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F925E66B2EEAFC40003D4C78 /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F925E66A2EEAFC40003D4C78 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
+		F925E66E2EEAFD01003D4C78 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F925E66D2EEAFD01003D4C78 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		F925E6702EEAFD01003D4C78 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F925E66D2EEAFD01003D4C78 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		F925E6722EEAFD01003D4C78 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F925E66D2EEAFD01003D4C78 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		F925E6742EEAFD01003D4C78 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F925E66D2EEAFD01003D4C78 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		F925E6762EEAFD01003D4C78 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F925E66D2EEAFD01003D4C78 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F925E60D2EEAEC08003D4C78 /* Project object */;
 }

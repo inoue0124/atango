@@ -6,20 +6,24 @@
 //
 
 import SwiftUI
+import ComposableArchitecture
 
 struct WordListView: View {
-    let vm: WordListViewModel
+    let store: StoreOf<WordList>
 
     var body: some View {
         VStack {
             List {
-                ForEach(vm.wordList) { word in
+                ForEach(store.words, id: \.id) { word in
                     Text(word.text)
                 }
             }
             Button("Add") {
-                vm.addWord(Word.mock())
+                store.send(.addButtonTapped)
             }
+        }
+        .onAppear {
+            store.send(.onAppear)
         }
     }
 }
