@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+
 // MARK: - LocalDataStore
 
 struct LocalDataStoreKey: DependencyKey {
@@ -66,7 +67,7 @@ extension DependencyValues {
         get { self[CreateWordUseCaseKey.self] }
         set { self[CreateWordUseCaseKey.self] = newValue }
     }
-    
+
     var deleteWordUseCase: any DeleteWordUseCase {
         get { self[DeleteWordUseCaseKey.self] }
         set { self[DeleteWordUseCaseKey.self] = newValue }

@@ -9,8 +9,8 @@ import Foundation
 
 struct CreateWordUseCaseImpl: CreateWordUseCase {
     let wordRepository: WordRepository
-    
-    func execute(_ input: CreateWordUseCaseInput) async throws -> () {
+
+    func execute(_ input: CreateWordUseCaseInput) async throws {
         let word = Word(
             id: UUID().uuidString,
             text: input.text,

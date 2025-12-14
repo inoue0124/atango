@@ -29,7 +29,7 @@ struct Meaning: Codable, Equatable {
     let text: String
     let partOfSpeech: PartOfSpeech
     let examples: [Example]
-    
+
     enum PartOfSpeech: String, Codable, Equatable {
         case noun
         case verb
@@ -66,6 +66,8 @@ extension Word {
         ],
         pronunciation: String? = "rʌn"
     ) -> Word {
-        Word(id: id, text: text, language: language, meanings: meanings, pronunciation: pronunciation)
+        Word(
+            id: id, text: text, language: language, meanings: meanings, pronunciation: pronunciation
+        )
     }
 }

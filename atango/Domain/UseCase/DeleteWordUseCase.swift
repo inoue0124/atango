@@ -9,4 +9,3 @@ struct DeleteWordUseCaseInput: Codable {
     let id: String
 }
 protocol DeleteWordUseCase: UseCase where Input == DeleteWordUseCaseInput, Output == Void {}
-

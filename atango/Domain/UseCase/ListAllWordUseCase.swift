@@ -6,4 +6,3 @@
 //
 
 protocol ListAllWordUseCase: UseCase where Input == Void, Output == [Word] {}
-

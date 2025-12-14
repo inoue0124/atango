@@ -9,8 +9,8 @@ import Foundation
 
 struct DeleteWordUseCaseImpl: DeleteWordUseCase {
     let wordRepository: WordRepository
-    
-    func execute(_ input: DeleteWordUseCaseInput) async throws -> () {
+
+    func execute(_ input: DeleteWordUseCaseInput) async throws {
         try await wordRepository.delete(id: input.id)
     }
 }

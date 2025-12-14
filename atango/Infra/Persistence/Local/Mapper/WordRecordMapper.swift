@@ -15,7 +15,7 @@ enum WordRecordMapper {
             pronunciation: word.pronunciation
         )
     }
-    
+
     static func map(from wordRecord: WordRecord) -> Word {
         .init(
             id: wordRecord.id,

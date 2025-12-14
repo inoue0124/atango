@@ -12,4 +12,3 @@ struct CreateWordUseCaseInput: Codable {
     let pronunciation: String?
 }
 protocol CreateWordUseCase: UseCase where Input == CreateWordUseCaseInput, Output == Void {}
-

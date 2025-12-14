@@ -7,9 +7,8 @@
 
 struct ListAllWordUseCaseImpl: ListAllWordUseCase {
     let wordRepository: WordRepository
-    
+
     func execute(_ input: Void) async throws -> [Word] {
         try await wordRepository.list()
     }
 }
-
