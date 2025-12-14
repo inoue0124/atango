@@ -20,11 +20,14 @@ struct WordList {
         case binding(BindingAction<State>)
         case onAppear
         case addButtonTapped
+        case deleteWordButtonTapped(id: String)
         case wordsLoaded([Word])
         case wordLoadFailed(String)
     }
     
     @Dependency(\.listAllWordUseCase) var listAllWordUseCase
+    @Dependency(\.createWordUseCase) var createWordUseCase
+    @Dependency(\.deleteWordUseCase) var deleteWordUseCase
     
     var body: some Reducer<State, Action> {
         BindingReducer()
@@ -41,8 +44,23 @@ struct WordList {
 
             case .addButtonTapped:
                 let word = Word.mock()
-                state.words.append(word)
-                return .none
+                return .run { send in
+                    try await createWordUseCase.execute(
+                        .init(
+                            text: word.text,
+                            language: word.language,
+                            meanings: word.meanings,
+                            pronunciation: word.pronunciation
+                        )
+                    )
+                    await send(.onAppear)
+                }
+                
+            case .deleteWordButtonTapped(let id):
+                return .run { send in
+                    try await deleteWordUseCase.execute(.init(id: id))
+                    await send(.onAppear)
+                }
                 
             case .wordsLoaded(let words):
                 state.words = words

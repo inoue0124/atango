@@ -16,6 +16,11 @@ struct WordListView: View {
             List {
                 ForEach(store.words, id: \.id) { word in
                     Text(word.text)
+                        .swipeActions(edge: .trailing) {
+                            Button { store.send(.deleteWordButtonTapped(id: word.id)) } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
                 }
             }
             Button("Add") {

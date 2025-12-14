@@ -6,6 +6,8 @@
 //
 
 protocol WordRepository {
+    func save(item: Word) async throws -> Void
     func list() async throws -> [Word]
+    func delete(id: String) async throws -> Void
 }
 
